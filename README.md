@@ -1,141 +1,58 @@
-# 🏗️ Scaffold.ai — Build Software You Can Explain
+# 🏗️ Scaffold — The Understanding Layer Between You and Your Coding Agents
 
-[![skills.sh](https://img.shields.io/badge/skills.sh-scaffold-blue?style=for-the-badge&logo=anthropic)](https://skills.sh)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Target Agent Ecosystem](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-6c5ce7?style=for-the-badge)](https://github.com/mo-farooq/Scaffold.ai)
 
-> Build real software with AI while becoming capable of explaining every important decision.
+> **Offload the typing, never the accountability.**
 
-Scaffold.ai is a Socratic engineering skill for intermediate developers. It turns a coding
-agent into a learning partner: the agent handles repetitive project glue, while the learner
-owns the core algorithms, trade-offs, and explanations.
+**Scaffold** is an **understanding layer** sitting between the human builder and coding agents during everyday real-world building.
 
-“Anti-vibe-coding” is the category. The practical outcome is confidence and ownership.
+It is **not** a syntax trainer, **not** a replacement for code-reviewer agents, and **not** a detached classroom with rigid pre-made tracks.
 
-## ⚡ Start in Five Minutes
+---
 
-Install the skill into a project with the universal skills CLI:
+## 🔄 Official Pivot
 
-```bash
-npx skills add mo-farooq/scaffold
-```
+Earlier versions of Scaffold (`v0.2.0` skill tracks/`TODO(scaffold)` drills and `v0.1.0-harness` Python CLI) focused on forcing manual syntax typing and pre-built systems curricula. We have retired that approach in [ADR-009](docs/adr/ADR-009-understanding-layer-pivot.md) to address what actually breaks when people build software with coding agents today:
 
-Then ask your agent:
+- **Cognitive Surrender & Triple Debt:** AI coder and reviewer agents already handle syntax and mechanical generation. Passive autopilot creates *technical debt* in code, *cognitive debt* in human understanding, and *intent debt* in missing goals, constraints, and rationale.
+- **The Intent Gap:** Thin or ambiguous prompts (e.g., asking to *"add a button that lights up a bulb"* when four bulbs exist) cause fast agents to silently guess assumptions and ship technically valid code that misses what you actually meant.
+- **The Literacy vs. Delegation Paradox & Inverted Pyramid:** Builders don't need years of hand-typing syntax before creating real software, yet they hit system design, security, APIs, CI/CD, and DevOps on **Day 1**—and still need causal, human-scale visibility into how the pieces connect.
 
-```text
-/scaffold track redis
-```
+---
 
-Scaffold will:
+## 🧭 Five Non-Negotiable Principles
 
-1. Initialize a `PROGRESS.md` learning dashboard.
-2. Recommend the first architectural goal.
-3. Separate agent-owned setup from learner-owned core logic.
-4. Create explicit `TODO(scaffold)` stubs in Mentor Mode.
-5. Give you one small next action and a Level 1 hint path.
+Everything we build in Scaffold is judged against five non-negotiable principles (see [docs/PRINCIPLES.md](docs/PRINCIPLES.md) for the full breakdown and research backing):
 
-Redis is the recommended first track because it produces a visible result quickly while
-teaching TCP, protocols, state, expiration, and persistence.
+1. **Offload the Typing, Never the Accountability** *(Current Focus — Building First)*  
+   Let AI handle mechanical typing, syntax, and repetitive edits (cognitive offloading), while the human keeps ownership of what is being built, why trade-offs were chosen, and whether the software actually behaves right (accountability).
+2. **Surface Missing Intent Before Velocity Hides It**  
+   Catch ambiguities, unstated assumptions, and unclear boundaries *before* fast code generation locks them into the codebase.
+3. **Keep the Wiring Visible at Human Scale**  
+   Make how parts of the system connect—data flow, state changes, permissions, and failure paths—clear at a human-readable scale instead of forcing line-by-line syntax audits.
+4. **Teach the Inverted Pyramid Through Real Collisions, Never Jargon**  
+   Introduce system design, security vulnerabilities, CI/CD, and DevOps early—when real projects actually hit them—using plain cause-and-effect explanations.
+5. **Pass the "2x Smarter Model" Test Without Killing Momentum**  
+   Remain valuable even as AI models become dramatically stronger, while staying light enough that it does not slow down everyday building.
 
-## 🧭 What the First Session Feels Like
+**Build order:** We are designing and implementing these principles **one by one**, starting with **Principle #1**.
 
-The agent starts with the active milestone—not a wall of curriculum:
+---
 
-```text
-Architectural goal: turn a TCP byte stream into a command loop.
-You own: the RESP framing logic inside TODO(scaffold).
-I own: project wiring, configuration, and the test harness.
-Your next action: identify how a fragmented command is buffered.
-Need help? Ask for a Level 1 analogy and guiding question.
-```
+## 📚 Research Foundations
 
-Keep `PROGRESS.md` open beside your code. It shows the current objective, next action,
-milestone state, architecture decisions, and Aha Moments.
+Scaffold's pivot is grounded in recent software engineering, AI skill-formation, and computing education research:
 
-## 🎛️ Two Learning Modes
+- **Margaret-Anne Storey (2026)** — *From Technical Debt to Cognitive and Intent Debt* (`arXiv:2603.22106`)
+- **Judy Hanwen Shen & Alex Tamkin / Anthropic (2026)** — *How AI Impacts Skill Formation* (`arXiv:2601.20245`)
+- **Cognitive Offloading and the Speedup Illusion** (`arXiv:2605.23177`)
+- **Cognitive Debt in the GenAI Era – Listening to Practitioners' Voices** (`arXiv:2610.37888`)
+- **Chandra Maddila, Nachi Nagappan, Peter C. Rigby et al. / Meta (2026)** — *From Code Review to Code Critique: Intent, Drift, and Spotlight for AI-Generated Diffs at Scale* (`arXiv:2607.29516`)
+- **Kathi Fisler, Shriram Krishnamurthi & Michael Littman (CACM, 2026)** — *Teaching Novice Computing and Programming in the Agentic AI Era*
+- **Additional Foundations:** *Prompt Problems* (`arXiv:2311.05943`), *Spytial* (PACMPL 2026), Peter Naur (*Programming as Theory Building*), Carsten Schulte (*Block Model*), GitClear (2026), Leo Porter & Daniel Zingaro.
 
-### Mentor Mode (default)
-
-The agent writes environment setup, configuration, entry points, test harnesses, and file
-skeletons. Core algorithmic work remains behind explicit `TODO(scaffold)` markers for the
-learner to implement.
-
-### Hardcore Mode
-
-The learner writes all source files, boilerplate, and algorithms. The agent provides
-architecture, questions, and progressive hints, but writes no source-code files. Progress
-metadata may still be generated.
-
-## 🔄 The Learning Loop
-
-### 1. Build
-
-Work only on the active milestone. The agent explains the architectural goal, inputs and
-outputs, constraints, ownership boundary, and first action.
-
-### 2. Get unstuck
-
-Ask for help without receiving a solution dump:
-
-1. **Level 1:** analogy and guiding question
-2. **Level 2:** control flow or language-agnostic pseudocode
-3. **Level 3:** API direction and edge-case pointers
-
-Level 2 and Level 3 guidance is recorded as Guided at the reflection gate.
-
-### 3. Defend
-
-When the milestone is complete, ask for `/scaffold verify`. The agent reviews the relevant
-diff across correctness, edge cases, complexity, and security/resource safety, then asks one
-architectural trade-off question.
-
-Only after you explain the design in your own words does the agent run the deterministic
-recorder that updates `PROGRESS.md`.
-
-### 4. Reflect
-
-Each gate records a one-sentence Aha Moment. After the final milestone, the agent summarizes
-what you built, which concepts you demonstrated, which milestones needed guidance, and what
-to build next.
-
-## ⚡ Everyday Mode: `/scaffold quiz`
-
-Use Scaffold on production work too:
-
-```text
-/scaffold quiz
-```
-
-The agent inspects your staged and unstaged diff and asks:
-
-1. What core problem does this change solve?
-2. What is the execution flow of the primary change?
-3. Under what runtime scenario could it fail or perform poorly?
-
-## 🧱 What Is Guaranteed
-
-The deterministic scripts guarantee:
-
-- Safe initialization unless `--force` is explicitly requested
-- Sequential milestone progression
-- Idempotent progress updates
-- Progress bars, mastery states, Aha Moments, and completion badges
-
-The guardrails and Socratic behavior are model-dependent instructions. They are not an
-operating-system sandbox, so Scaffold describes that boundary honestly.
-
-## 🗺️ Curated Tracks
-
-Start with Redis. The other tracks remain available for learners who already know which
-system they want to explore.
-
-| Track | What You Build | Core Concepts |
-| :--- | :--- | :--- |
-| [⚡ Redis Clone](skills/scaffold/assets/tracks/redis-from-scratch.md) | In-memory database speaking RESP | TCP, parsing, state, TTL, AOF |
-| [🌳 Git from Scratch](skills/scaffold/assets/tracks/git-from-scratch.md) | Content-addressable version control | Hashes, zlib, Merkle trees, commit DAGs |
-| [🌐 HTTP/1.1 Server](skills/scaffold/assets/tracks/http-server-from-scratch.md) | Server from raw TCP sockets | Framing, headers, routing, keep-alive |
-| [🗄️ Mini SQLite](skills/scaffold/assets/tracks/sqlite-from-scratch.md) | Embedded relational database | Pages, serialization, B-trees, SQL |
-| [🐳 Container Runtime](skills/scaffold/assets/tracks/docker-from-scratch.md) | Lightweight process isolation runtime | Namespaces, cgroups, OverlayFS |
+---
 
 ## 🌿 Worktree & Branch Management
 
@@ -154,32 +71,23 @@ npm run worktree:remove my-feature
 
 ## 🛡️ Branch Protection & CI
 
-To maintain stability across collaborative and agentic development:
+- **GitHub Branch Protection:** Direct pushes and force pushes to `main` are disabled on GitHub. All merges go through Pull Requests.
+- **Continuous Integration:** GitHub Actions (`.github/workflows/ci.yml`) runs syntax and contract tests on Node 18, 20, and 22 across PRs.
+- **Local Pre-Commit & Pre-Push Hooks:** Git hooks in `.githooks/` block direct commits/pushes to `main` locally and run `npm run check` before commits (`npm run prepare` to configure).
 
-- **GitHub Branch Protection:** Direct pushes and force pushes to `main` are disabled on GitHub. All merges must go through Pull Requests.
-- **Continuous Integration:** GitHub Actions (`.github/workflows/ci.yml`) runs syntax and unit tests on Node 18, 20, and 22 across all PRs.
-- **Local Pre-Commit & Pre-Push Hooks:** Automated git hooks in `.githooks/` prevent accidental direct commits or pushes to `main` locally, and run `npm run check` automatically before commits. (Run `npm run prepare` to configure).
+## 📂 Project Resources
 
-## 🔌 Compatibility
+- [Roadmap (Principle #1 → #5 sequence)](ROADMAP.md)
+- [Mission & Five Non-Negotiable Principles](docs/PRINCIPLES.md)
+- [ADR-009: Pivot to the Understanding Layer](docs/adr/ADR-009-understanding-layer-pivot.md)
+- [Skill manifest](skills/scaffold/SKILL.md)
+- [Understanding-layer guardrails](skills/scaffold/assets/rules/scaffold-guardrails.md)
+- [Compatibility matrix](docs/compatibility.md)
 
-Scaffold is distributed as one canonical `skills/scaffold/` skill package. See the
-[compatibility matrix](docs/compatibility.md) for installation surfaces and validation
-status. A surface is not labeled fully supported until its first-session workflow has been
-manually validated.
+## 📦 Archived Previous Approaches
 
-## 📚 Project Resources
-
-- [Skill instructions](skills/scaffold/SKILL.md)
-- [Socratic hinting and reflection rubric](skills/scaffold/references/socratic-rubric.md)
-- [Architectural trade-off prompts](skills/scaffold/references/tradeoff-prompts.md)
-- [Guardrail behavior](skills/scaffold/assets/rules/scaffold-guardrails.md)
-- [Architecture decision record](docs/adr/ADR-008-antigravity-skills-architecture.md)
-
-## 📦 Legacy Standalone CLI Harness
-
-The original Python/Textual terminal harness is preserved in the
-[`archive/cli-harness`](https://github.com/mo-farooq/Scaffold.ai/tree/archive/cli-harness)
-branch and release tag [`v0.1.0-harness`](https://github.com/mo-farooq/Scaffold.ai/releases/tag/v0.1.0-harness).
+- **`v0.2.0` (Track & `TODO(scaffold)` skill):** Preserved at git tag [`v0.2.0`](https://github.com/mo-farooq/Scaffold.ai/releases/tag/v0.2.0).
+- **`v0.1.0-harness` (Python/Textual CLI harness):** Preserved on branch [`archive/cli-harness`](https://github.com/mo-farooq/Scaffold.ai/tree/archive/cli-harness) and tag [`v0.1.0-harness`](https://github.com/mo-farooq/Scaffold.ai/releases/tag/v0.1.0-harness).
 
 ## 📄 License
 

@@ -1,8 +1,11 @@
 # ADR-008: Antigravity Native Skill & Universal `skills.sh` Distribution Architecture
 
-* **Status**: Accepted
+* **Status**: Superseded by [ADR-009](ADR-009-understanding-layer-pivot.md)
 * **Date**: 2026-11-05
 * **Deciders**: Scaffold.ai Core Team
+
+> [!NOTE]
+> **Historical Record:** This ADR documents the `v0.2.0` architecture (hand-coding `TODO(scaffold)` stubs, curated tracks, and `init-scaffold.mjs` / `verify-gate.mjs`). Those mechanics have been retired in [ADR-009](ADR-009-understanding-layer-pivot.md) in favor of Scaffold's pivot to an understanding layer governed by the [five non-negotiable principles](../PRINCIPLES.md). The `v0.2.0` implementation remains preserved at git tag `v0.2.0`.
 
 ---
 
