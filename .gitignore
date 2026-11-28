@@ -10,9 +10,6 @@ Thumbs.db
 node_modules/
 package-lock.json
 
-# Local workspace state
-PROGRESS.md
-
 # Legacy Python virtualenv (if any)
 .venv/
 __pycache__/
